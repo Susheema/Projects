@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calendar 2025</title>
+    <style>
+        body {
+            margin: 10px;
+            background: #ffffff;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .calendar {
+            width: 350px;
+            margin: 20px auto;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background-color: rgb(143, 73, 112); 
+            color: white;
+            padding: 10px;
+        }
+        
+        .calendar-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .weekdays {
+            display: flex;
+            flex-wrap: wrap;
+            text-align: center;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 5px 0;
+            font-weight: bold;
+        }
+
+        .weekdays li {
+            flex-basis: 14.28%;
+            background-color: rgb(143, 73, 112);
+            color: white;
+        }
+
+        #dayList {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 0;
+            list-style-type: none;
+        }
+
+        #dayList li {
+            flex-basis: 14.28%;
+            height: 40px;
+            border: 1px solid rgb(245, 137, 187);
+            background-color: rgb(143, 73, 112);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        #dayList li.empty {
+            background-color: transparent;
+            border-color: transparent;
+        }
+
+        .controls {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin: 5px 0;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="calendar">
+        <div class="controls">
+            <label for="monthSelect"> Select month:</label>
+            <select id="monthSelect">
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+            </select>
+        </div>
+
+        <div class="calendar-header">
+            <h1 id="monthTitle">month</h1>
+            <ul class="weekdays">
+                <li>Sun</li>
+                <li>Mon</li>
+                <li>Tue</li>
+                <li>Wed</li>
+                <li>Thu</li>
+                <li>Fri</li>
+                <li>Sat</li>
+            </ul>
+        </div>
+        
+        <ul id="dayList"></ul>
+    </div>
+    
+    <script>
+        const select = document.querySelector("#monthSelect");
+        const list = document.querySelector("#dayList");
+        const h1 = document.querySelector("#monthTitle");
+
+        select.addEventListener("change", () => {
+            const choice = select.value;
+            createCalendar(choice);
+        });
+
+        function createCalendar(month) {
+            let days;
+            const monthIndex = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].indexOf(month);
+
+            switch (month) {
+                case 'April':
+                case 'June':
+                case 'September':
+                case 'November':
+                   days = 30;
+                break;
+                case 'Februrary':
+                    days = 28;
+                break;
+                default:
+                    days =31;
+                break;
+            }
+            list.textContent = "";
+            h1.textContent = month;
+            const firstDay = new Date(2025, monthIndex, 1).getDay();
+           for(let i = 0; i < firstDay; i++){
+             const noItem = document.createElement("li");
+             noItem.classList.add("empty");
+             list.appendChild(noItem);
+            }
+           for (let i = 1; i <= days; i++) {
+             const listItem = document.createElement("li");
+             listItem.textContent = i;
+             list.appendChild(listItem)
+            }
+        }
+        select.value = "January";
+        createCalendar(select.value);
+    </script>
+</body>
+ 

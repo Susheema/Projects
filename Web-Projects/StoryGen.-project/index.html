@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silly Story Generator</title>
+    <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
+    <div class="main-container">
+      <h1> Silly Story Generator </h1>
+
+      <div class="controls">
+        <div class="input-group">
+          <label for="nameInput"> Enter a name: </label>
+          <input type="text" id="nameInput" placeholder="e.g., Sir or Lady....">
+       </div>
+      </div>
+
+      <div class="input-group story-options">
+        <label for="genreSelect"> Select a genre: </label>
+        <select id="genreSelect">
+          <option value="adventure"> Adventure </option>
+          <option value="mystery"> Mystery </option>
+          <option value="fantasy"> Fantasy </option>
+          <option value="sci-fi"> Sci-Fi </option>
+        </select>
+  
+        <label for="toneSelect"> Select a tone: </label>
+        <select id="toneSelect">
+          <option value="funny"> Funny </option>
+          <option value="serious"> Serious </option>
+          <option value="dramatic"> Drama </option>
+          <option value="romantic"> Romance </option>
+        </select>
+      </div>
+
+      <div class="button-group">
+        <button id="generateButton"> Generate Random Story </button>
+      </div>
+     
+      <div id="storyOutput" class="story-output"> </div>
+      <button id="resetButton" class="secondary"> Reset </button>
+    </div>
+    <script src= "main.js" ></script>
+  </body>
+</html>

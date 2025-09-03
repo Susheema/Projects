@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <title>Calendar 2025</title>
+ </head>
+  <style>
+    body {
+      margin: 10px;
+      background: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+   }
+
+   * {
+      box-sizing: border-box;
+    }
+
+    .calendar{
+      width: 350px;
+      margin: 20px auto;
+      border: 1px solid;
+      border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0,0.1);
+      background-color: rgb(143, 73, 112);
+      color: #f8f8f8;
+      padding: 10px;
+    }
+
+    .calendar-header{
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .weekdays{
+      display: flex;
+      flex-wrap: wrap;
+      text-align: center;
+      padding: 0;
+      font-weight: bold;
+      list-style: none;
+      margin: 0 0 6px 0;
+    }
+
+    .weekdays li{
+      flex-basis: 14.28%;
+      background-color: rgb(143, 73, 112);
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    #dayList{
+      display: flex;
+      flex-wrap: wrap;
+      padding:0px;
+      list-style-type: none;
+    }
+
+    #dayList li{
+      display: flex;
+      flex-basis: 14.28%;
+      border: 1px solid rgb(245, 137, 187);
+      height: 40px;
+      background-color: rgb(143, 73, 112);
+      color: white;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.6rem;
+      box-sizing: border-box;
+    }
+
+    #dayList li.empty{
+      background-color: rgb(143, 73, 112);
+      border-color: transparent;
+    }
+
+    .controls{
+      text-align: center;
+      margin-bottom: auto;
+    }
+
+    h1{
+      font-size: 1.6rem;
+      color: #f8f8f8;
+      margin: 5px 0;
+    }
+  </style>
+ <body>
+    <div class="calendar">
+      <div class="controls">
+        <label for = "yearSelect"> Select Year:</label>
+        <select id = "yearSelect">
+        </select>
+      </div>
+      <div class="controls">
+        <label for = "monthSelect"> Select month:</label>
+        <select id = "monthSelect">
+          <option value="1">January</option>
+          <option value="2">February</option>
+          <option value="3">March</option>
+          <option value="4">April</option>
+          <option value="5">May</option>
+          <option value="6">June</option>
+          <option value="7">July</option>
+          <option value="8">August</option>
+          <option value="9">September</option>
+          <option value="10">October</option>
+          <option value="11">November</option>
+          <option value="12">December</option>
+        </select>
+      </div>
+
+      <div class="calender-header">
+       <h1 id="monthTitle"> month </h1>
+       <ul class="weekdays">
+         <li> Sun </li>
+         <li> Mon </li>
+         <li> Tue </li>
+         <li> Wed </li>
+         <li> Thu </li>
+         <li> Fri </li>
+         <li> Sat </li>
+       </ul>
+      </div>
+      <ul id="dayList"></ul>
+    </div>
+    <script src="calendar.js"></script> 
+  </body>
+</html>
